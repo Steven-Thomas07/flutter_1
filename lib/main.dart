@@ -1,75 +1,51 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(ScienceFairApp());
+  runApp(MyApp());
 }
 
-class ScienceFairApp extends StatelessWidget {
-  const ScienceFairApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Science Fair Info',
+      title: 'Student App',
       home: Scaffold(
         appBar: AppBar(
-          title: Text('Science Fair Info'),
           backgroundColor: Colors.blue,
+          title: Text('science fair info'),
         ),
         body: SingleChildScrollView(
-          child: Center(
-            child: Container(
-              padding: EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    'assets/images/home-hero-elementary.jpg',
-                    height: 180,
-                    fit: BoxFit.cover,
-                  ),
-                  SizedBox(height: 20),
-                  Text(
-                    'Welcome to Science Fair 2025',
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                  SizedBox(height: 10),
-                  Text(
-                    'Discover event details, schedules, and innovative projects.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16),
-                  ),
-                  SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue,
-                    ),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                      child: Text('View Schedule'),
+          child: Container(
+            padding: EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text('Welcome User!!'),
+                SizedBox(height: 10),
+                Icon(Icons.call),
+                SizedBox(height: 10),
+                Icon(Icons.person),
+                SizedBox(height: 10),
+                ElevatedButton(
+                  onPressed: () {},
+                  child: Text('Submit'),
+                ),
+                SizedBox(height: 10),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: 'Search...',
+                      prefixIcon: Icon(Icons.search),
+                      border: OutlineInputBorder(),
                     ),
                   ),
-                  SizedBox(height: 24),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.phone, color: Colors.blue),
-                      SizedBox(width: 8),
-                      Text('+1 234 567 8901'),
-                    ],
-                  ),
-                  SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.email, color: Colors.blue),
-                      SizedBox(width: 8),
-                      Text('info@sciencefair.com'),
-                    ],
-                  ),
-                ],
-              ),
+                ),
+                SizedBox(height: 10),
+                Image.network('https://d2pn8kiwq2w21t.cloudfront.net/images/sciencefair-overview-169_v6YB.2e16d0ba.fill-1800x775-c10.jpg', height: 200),
+              ],
             ),
           ),
         ),
